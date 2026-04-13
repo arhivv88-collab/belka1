@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XBelka Admin Panel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🔑</text></svg>">
+<style>
+:root{
+  --P:#FF6B35;--Pd:#E85824;--Pl:#FFE8DF;
+  --G:#1E7A4A;--Y:#F0B429;--Yd:#C98E10;
+  --D:#111827;--D2:#1F2937;--D3:#374151;
+  --g6:#4B5563;--g4:#9CA3AF;--g2:#E5E7EB;--g1:#F3F4F6;
+  --W:#fff;--BG:#F9FAFB;
+  --sh:0 2px 12px rgba(0,0,0,.08);
+  --r:12px;--fb:'Nunito',system-ui,sans-serif;--fh:'Montserrat',system-ui,sans-serif;
+}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--BG);color:var(--D);line-height:1.6;min-height:100vh}
+a{text-decoration:none;color:inherit}button{cursor:pointer;border:none;outline:none;font-family:var(--fb)}
+input,textarea,select{font-family:var(--fb);outline:none}
+
+/* ── Layout ── */
+.app{display:flex;min-height:100vh}
+
+/* ── Sidebar ── */
+#sidebar{width:240px;flex-shrink:0;background:var(--D);color:var(--W);display:flex;flex-direction:column;padding:0;position:fixed;top:0;left:0;bottom:0;z-index:50}
+.sb-logo{display:flex;align-items:center;gap:10px;padding:22px 20px 16px;font-family:var(--fh);font-weight:900;font-size:1.3rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo-sq{width:36px;height:36px;border-radius:10px;background:var(--P);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.sb-nav{flex:1;padding:12px 0;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;font-weight:700;font-size:.92rem;color:rgba(255,255,255,.65);cursor:pointer;transition:all .2s ease;border-left:3px solid transparent}
+.nav-item:hover{color:var(--W);background:rgba(255,255,255,.06)}
+.nav-item.active{color:var(--W);background:rgba(255,107,53,.15);border-left-color:var(--P)}
+.nav-item .ni{font-size:1.1rem;width:22px;text-align:center}
+.sb-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;opacity:.5}
+
+/* ── Main content ── */
+.main-wrap{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+#topbar{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:64px;background:var(--W);border-bottom:1px solid var(--g2);position:sticky;top:0;z-index:40}
+.tb-title{font-family:var(--fh);font-weight:900;font-size:1.15rem}
+.tb-right{display:flex;align-items:center;gap:12px;font-size:.9rem}
+.admin-badge{background:var(--Pl);color:var(--Pd);padding:5px 14px;border-radius:20px;font-weight:800;font-size:.82rem}
+.tb-logout{background:none;border:1px solid var(--g2);color:var(--g6);padding:6px 14px;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .2s ease}
+.tb-logout:hover{background:var(--P);color:var(--W);border-color:var(--P)}
+
+.content{flex:1;padding:28px}
+.screen{display:none}
+.screen.active{display:block}
+
+/* ── Cards ── */
+.card{background:var(--W);border-radius:var(--r);border:1px solid var(--g2);padding:24px;box-shadow:var(--sh)}
+.card-title{font-family:var(--fh);font-weight:800;font-size:1.1rem;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+
+/* ── Stat cards ── */
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.scard{background:var(--W);border-radius:var(--r);border:1px solid var(--g2);padding:22px;box-shadow:var(--sh)}
+.scard-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:12px}
+.scard-num{font-family:var(--fh);font-size:2rem;font-weight:900;line-height:1}
+.scard-lbl{font-size:.8rem;color:var(--g6);font-weight:700;margin-top:4px}
+
+/* ── Forms ── */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-weight:700;font-size:.86rem;margin-bottom:5px;color:var(--D2)}
+.fi{width:100%;padding:10px 14px;border:2px solid var(--g2);border-radius:10px;font-size:.94rem;color:var(--D);transition:all .2s ease;background:var(--W)}
+.fi:focus{border-color:var(--P);box-shadow:0 0 0 3px rgba(255,107,53,.1)}
+.fi::placeholder{color:var(--g4)}
+textarea.fi{resize:vertical;min-height:90px}
+select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+
+/* ── Buttons ── */
+.abtn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:8px;font-weight:800;font-size:.9rem;cursor:pointer;border:none;transition:all .2s ease}
+.abtn-primary{background:var(--P);color:var(--W)}
+.abtn-primary:hover{background:var(--Pd);transform:translateY(-1px)}
+.abtn-dark{background:var(--D);color:var(--W)}
+.abtn-dark:hover{background:var(--D2)}
+.abtn-gold{background:var(--Y);color:var(--D);font-weight:900}
+.abtn-gold:hover{background:var(--Yd);color:var(--W)}
+.abtn-ghost{background:var(--g1);color:var(--D)}
+.abtn-ghost:hover{background:var(--g2)}
+.abtn-success{background:#D1FAE5;color:#065F46}.abtn-success:hover{background:#A7F3D0}
+.abtn-danger{background:#FEE2E2;color:#991B1B}.abtn-danger:hover{background:#FECACA}
+.abtn-sm{padding:6px 12px;font-size:.8rem}
+
+/* ── Post preview ── */
+.preview-tabs{display:flex;gap:0;border-bottom:2px solid var(--g2);margin-bottom:18px}
+.ptab{padding:10px 20px;font-weight:800;font-size:.9rem;color:var(--g6);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s ease}
+.ptab.active{color:var(--P);border-bottom-color:var(--P)}
+.preview-pane{display:none}
+.preview-pane.active{display:block}
+.post-text{background:var(--BG);border:1px solid var(--g2);border-radius:10px;padding:18px;font-size:.9rem;line-height:1.65;white-space:pre-wrap;min-height:120px;font-family:monospace}
+.preview-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* ── Table ── */
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;padding:10px 14px;background:var(--g1);font-weight:800;color:var(--g6);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--g2)}
+td{padding:12px 14px;border-bottom:1px solid var(--g2);vertical-align:middle}
+tr:hover td{background:var(--BG)}
+tr:last-child td{border-bottom:none}
+
+/* ── Logs ── */
+.log-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--g2)}
+.log-item:last-child{border-bottom:none}
+.log-platform{background:var(--Pl);color:var(--Pd);font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:16px;flex-shrink:0;white-space:nowrap}
+.log-text{font-size:.85rem;color:var(--D);margin-bottom:3px}
+.log-meta{font-size:.76rem;color:var(--g4)}
+
+/* ── Task row ── */
+.task-row{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--W);border:1px solid var(--g2);border-radius:10px;margin-bottom:10px}
+.task-row.inactive{opacity:.5}
+.task-row-title{flex:1;font-weight:700}
+.task-row-nuts{font-weight:800;color:var(--Yd);white-space:nowrap}
+.task-row-actions{display:flex;gap:8px}
+
+/* ── Role badge ── */
+.role-badge{padding:3px 10px;border-radius:16px;font-size:.76rem;font-weight:800}
+.role-badge.superadmin{background:var(--Pl);color:var(--Pd)}
+.role-badge.admin{background:var(--g1);color:var(--g6)}
+.role-badge.editor{background:#D1FAE5;color:#065F46}
+
+/* ── Toast ── */
+.admin-toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--D);color:var(--W);padding:13px 20px;border-radius:12px;font-weight:700;font-size:.9rem;opacity:0;transform:translateY(18px);transition:all .3s ease;pointer-events:none;max-width:300px}
+.admin-toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.admin-toast.success{border-left:4px solid #22C55E}
+.admin-toast.error{border-left:4px solid var(--P)}
+.admin-toast.info{border-left:4px solid var(--Y)}
+
+/* ── Login screen ── */
+#screen-login{display:none;min-height:100vh;background:linear-gradient(145deg,#111827,#1F2937);align-items:center;justify-content:center}
+#screen-login.active{display:flex}
+.login-box{background:var(--W);border-radius:20px;padding:48px;width:400px;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.login-logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:900;font-size:1.4rem;margin-bottom:8px;justify-content:center}
+.login-logo .sq{width:40px;height:40px;background:var(--P);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.login-sub{text-align:center;color:var(--g6);font-size:.9rem;margin-bottom:32px}
+.login-box .abtn-primary{width:100%;justify-content:center;padding:13px;font-size:1rem;border-radius:10px}
+
+/* ── Section header ── */
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sec-title{font-family:var(--fh);font-weight:900;font-size:1.25rem}
+
+/* ── Grid helpers ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mt16{margin-top:16px}.mt24{margin-top:24px}
+
+/* ── Edit Modal ── */
+.edit-modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center}
+.edit-modal-overlay.open{display:flex}
+.edit-modal-box{background:var(--W);border-radius:var(--r);padding:32px;width:480px;max-width:92vw;box-shadow:0 24px 64px rgba(0,0,0,.3);position:relative;max-height:90vh;overflow-y:auto}
+.edit-modal-close{position:absolute;top:14px;right:14px;background:var(--g1);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;color:var(--g6)}
+.edit-modal-close:hover{background:var(--g2)}
+.edit-modal-footer{display:flex;gap:10px;margin-top:20px}
+
+@media(max-width:900px){
+  #sidebar{display:none}
+  .main-wrap{margin-left:0}
+  .stat-cards{grid-template-columns:1fr 1fr}
+  .form-row,.g2,.g3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<div id="sidebar" style="display:none">
+  <a href="index.html" class="sb-logo" style="text-decoration:none;color:inherit" title="На главную">
+    <div class="sb-logo-sq">🐿️</div>
+    <span><span style="color:#fff;font-weight:900">X</span><span style="color:var(--Y)">Belka</span> <span style="font-size:.75rem;opacity:.6;font-weight:600">Admin</span></span>
+  </a>
+  <nav class="sb-nav">
+    <div class="nav-item active" data-screen="dashboard">
+      <span class="ni">📊</span> Дашборд
+    </div>
+    <div class="nav-item" data-screen="posts">
+      <span class="ni">✍️</span> Генератор постов
+    </div>
+    <div class="nav-item" data-screen="registrations">
+      <span class="ni">📋</span> Регистрации
+    </div>
+    <div class="nav-item" data-screen="bonus">
+      <span class="ni">🌰</span> Задания и орешки
+    </div>
+    <div class="nav-item" data-screen="admins">
+      <span class="ni">👥</span> Администраторы
+    </div>
+    <div class="nav-item" data-screen="settings">
+      <span class="ni">⚙️</span> Настройки
+    </div>
+  </nav>
+  <div class="sb-footer">
+    <div><span style="font-weight:900">X</span>Belka · <a href="index.html" style="opacity:.8;color:inherit">← На сайт</a></div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div id="topbar" style="display:none">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="index.html" class="abtn abtn-ghost abtn-sm" style="gap:5px">← На сайт</a>
+    <div class="tb-title">🐿️ <span style="font-weight:900">X</span>Belka Admin</div>
+  </div>
+  <div class="tb-right">
+    <span>👤 <span id="adminName" class="admin-badge">Admin</span></span>
+    <button class="tb-logout" onclick="logout()">Выйти</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+  <div class="content" id="mainContent">
+
+    <!-- ══ LOGIN ══ -->
+    <div class="screen active" id="screen-login" style="margin:-28px;padding:0;min-height:100vh">
+      <div class="login-box">
+        <div class="login-logo">
+          <div class="sq">🐿️</div>
+          <span><span style="font-weight:900">X</span><span style="color:var(--Y)">Belka</span></span>
+        </div>
+        <div class="login-sub">Панель управления</div>
+        <form id="loginForm">
+          <div class="fg">
+            <label class="fg" style="display:block;font-weight:700;font-size:.87rem;margin-bottom:5px">Логин</label>
+            <input class="fi" id="loginUser" type="text" placeholder="admin" required autocomplete="username">
+          </div>
+          <div class="fg">
+            <label class="fg" style="display:block;font-weight:700;font-size:.87rem;margin-bottom:5px">Пароль</label>
+            <input class="fi" id="loginPass" type="password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <div style="margin-top:6px">
+            <button type="submit" class="abtn abtn-primary">Войти 🔑</button>
+          </div>
+        </form>
+        <div style="margin-top:20px;text-align:center;font-size:.83rem;color:var(--g4)">
+          По умолчанию: admin / xbelka2025
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="screen" id="screen-dashboard">
+      <div class="sec-header">
+        <div class="sec-title">📊 Дашборд</div>
+        <a href="index.html" class="abtn abtn-ghost abtn-sm">← На сайт</a>
+      </div>
+      <div class="stat-cards">
+        <div class="scard">
+          <div class="scard-icon" style="background:var(--Pl)">📋</div>
+          <div class="scard-num" id="dashRegs">0</div>
+          <div class="scard-lbl">Регистраций на старты</div>
+        </div>
+        <div class="scard">
+          <div class="scard-icon" style="background:var(--g1)">🌰</div>
+          <div class="scard-num" id="dashNuts">0</div>
+          <div class="scard-lbl">Орешков выдано</div>
+        </div>
+        <div class="scard">
+          <div class="scard-icon" style="background:#D1FAE5">✈️</div>
+          <div class="scard-num" id="dashPosts">0</div>
+          <div class="scard-lbl">Постов отправлено</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Последние регистрации</div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr>
+              <th>Имя</th><th>Контакт</th><th>Дата</th><th>Дистанция</th><th>Зарегистрирован</th>
+            </tr></thead>
+            <tbody id="regTableBody">
+              <tr><td colspan="5" style="text-align:center;padding:24px;opacity:.5">Нет данных</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ POST GENERATOR ══ -->
+    <div class="screen" id="screen-posts">
+      <div class="sec-header">
+        <div class="sec-title">✍️ Генератор постов</div>
+      </div>
+      <div class="g2">
+        <!-- Form -->
+        <div class="card">
+          <div class="card-title">📝 Содержание поста</div>
+          <div class="fg">
+            <label>Шаблон</label>
+            <select class="fi" id="postTemplate">
+              <option value="race_report">🏅 Фотоотчёт с забега</option>
+              <option value="announcement">📣 Анонс старта</option>
+              <option value="nuts_promo">🌰 Акция с орешками</option>
+              <option value="general">✏️ Свой пост</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Заголовок / название</label>
+            <input class="fi" id="postTitle" type="text" placeholder="Весенний старт #142">
+          </div>
+          <div class="fg">
+            <label>Основной текст</label>
+            <textarea class="fi" id="postBody" placeholder="Опиши событие или акцию..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Дата</label>
+              <input class="fi" id="postDate" type="date">
+            </div>
+            <div class="fg">
+              <label>Место</label>
+              <input class="fi" id="postLocation" type="text" placeholder="Серебрянка, Пушкино">
+            </div>
+          </div>
+          <div class="form-row extra-field">
+            <div class="fg">
+              <label>Номер старта</label>
+              <input class="fi" id="postNum" type="text" placeholder="142">
+            </div>
+            <div class="fg">
+              <label>Кол-во участников</label>
+              <input class="fi" id="postCount" type="text" placeholder="34">
+            </div>
+          </div>
+          <div class="fg extra-field">
+            <label>Лучшее время</label>
+            <input class="fi" id="postBest" type="text" placeholder="20:14">
+          </div>
+          <button class="abtn abtn-primary" onclick="generatePost()">⚡ Сгенерировать пост</button>
+        </div>
+
+        <!-- Preview -->
+        <div>
+          <div class="card" id="postPreview" style="display:none">
+            <div class="card-title">👁️ Предпросмотр</div>
+            <div class="preview-tabs">
+              <div class="ptab active" onclick="switchTab(this,'tg')">✈️ Telegram</div>
+              <div class="ptab"        onclick="switchTab(this,'wa')">💬 WhatsApp</div>
+              <div class="ptab"        onclick="switchTab(this,'max')">📡 Max</div>
+            </div>
+            <div class="preview-pane active" id="tab-tg">
+              <pre class="post-text" id="previewTg"></pre>
+              <div class="preview-actions">
+                <button class="abtn abtn-ghost abtn-sm" onclick="copyPost('tg')">📋 Копировать</button>
+                <button class="abtn abtn-primary abtn-sm" id="btnSendTg" onclick="sendToTelegram()">✈️ Отправить в Telegram</button>
+              </div>
+            </div>
+            <div class="preview-pane" id="tab-wa">
+              <pre class="post-text" id="previewWa"></pre>
+              <div class="preview-actions">
+                <button class="abtn abtn-ghost abtn-sm" onclick="copyPost('wa')">📋 Копировать</button>
+                <div style="font-size:.82rem;color:var(--g4);padding:8px 0">Скопируй и вставь в WhatsApp вручную</div>
+              </div>
+            </div>
+            <div class="preview-pane" id="tab-max">
+              <pre class="post-text" id="previewMax"></pre>
+              <div class="preview-actions">
+                <button class="abtn abtn-ghost abtn-sm" onclick="copyPost('max')">📋 Копировать</button>
+                <div style="font-size:.82rem;color:var(--g4);padding:8px 0">Скопируй и вставь в Max вручную</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt16">
+            <div class="card-title">📜 История публикаций</div>
+            <div id="postLogs" style="max-height:320px;overflow-y:auto">
+              <div style="text-align:center;padding:24px;opacity:.5">Постов ещё не было</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ REGISTRATIONS ══ -->
+    <div class="screen" id="screen-registrations">
+      <div class="sec-header">
+        <div class="sec-title">📋 Регистрации на старты</div>
+        <button class="abtn abtn-ghost abtn-sm" onclick="exportRegs()">⬇️ Экспорт CSV</button>
+      </div>
+      <div class="card">
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr>
+              <th>Имя</th><th>Контакт</th><th>Дата</th><th>Дистанция</th><th>Комментарий</th><th>Зарегистрирован</th><th>Действия</th>
+            </tr></thead>
+            <tbody id="regTableBodyFull">
+              <tr><td colspan="7" style="text-align:center;padding:24px;opacity:.5">Нет данных</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ BONUS / TASKS ══ -->
+    <div class="screen" id="screen-bonus">
+      <div class="sec-header">
+        <div class="sec-title">🌰 Задания и орешки</div>
+      </div>
+      <div class="g2">
+        <div>
+          <div class="card">
+            <div class="card-title">📝 Задания</div>
+            <div id="tasksList"></div>
+            <button class="abtn abtn-gold mt16" onclick="addTask()">+ Добавить задание</button>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-title">🎁 Призы</div>
+            <div id="prizesList" style="display:flex;flex-direction:column;gap:10px"></div>
+            <button class="abtn abtn-ghost abtn-sm mt16" onclick="addPrize()">+ Добавить приз</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ADMINS ══ -->
+    <div class="screen" id="screen-admins">
+      <div class="sec-header">
+        <div class="sec-title">👥 Администраторы</div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">Список администраторов</div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Логин</th><th>Имя</th><th>Роль</th><th>Действия</th></tr></thead>
+              <tbody id="adminsList"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Добавить администратора</div>
+          <div class="fg">
+            <label>Логин</label>
+            <input class="fi" id="newAdminUser" type="text" placeholder="moderator1">
+          </div>
+          <div class="fg">
+            <label>Пароль</label>
+            <input class="fi" id="newAdminPass" type="password" placeholder="Минимум 6 символов">
+          </div>
+          <div class="fg">
+            <label>Отображаемое имя</label>
+            <input class="fi" id="newAdminName" type="text" placeholder="Модератор Маша">
+          </div>
+          <div class="fg">
+            <label>Роль</label>
+            <select class="fi" id="newAdminRole">
+              <option value="admin">admin (редактирование)</option>
+              <option value="editor">editor (только посты)</option>
+              <option value="superadmin">superadmin (все права)</option>
+            </select>
+          </div>
+          <button class="abtn abtn-primary" onclick="addAdmin()">Добавить 👤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SETTINGS ══ -->
+    <div class="screen" id="screen-settings">
+      <div class="sec-header">
+        <div class="sec-title">⚙️ Настройки</div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">🤖 Telegram Bot</div>
+          <div class="fg">
+            <label>Имя / канал для публикации</label>
+            <input class="fi" id="settingChannel" type="text" placeholder="@your_channel">
+          </div>
+          <div style="background:#D1FAE5;border:1px solid #6EE7B7;border-radius:8px;padding:12px;font-size:.82rem;color:#065F46;margin-bottom:16px">
+            🔒 <b>Токен надёжно скрыт на сервере.</b><br>
+            Хранится в <code>api/config.php</code> — браузер его никогда не видит.<br>
+            Чтобы сменить токен — отредактируй <code>api/config.php</code> на сервере.
+          </div>
+          <button class="abtn abtn-primary" onclick="saveSettings()">Сохранить ⚙️</button>
+        </div>
+        <div class="card">
+          <div class="card-title">🌐 Сайт</div>
+          <div class="fg">
+            <label>Название сайта</label>
+            <input class="fi" id="settingName" type="text" value="XBelka">
+          </div>
+          <div style="background:var(--g1);border-radius:8px;padding:14px;font-size:.85rem;line-height:1.6">
+            <b>Подключение бота:</b><br>
+            1. Добавь @KotKot8_bot в канал как администратора<br>
+            2. Дай права «Публикация сообщений»<br>
+            3. Укажи @username канала выше<br>
+            4. Жми «Отправить в Telegram» при создании поста
+          </div>
+          <div class="mt16">
+            <button class="abtn abtn-ghost abtn-sm" onclick="testBot()">Тест подключения бота 🤖</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- content -->
+</div><!-- main-wrap -->
+</div><!-- app -->
+
+<div class="admin-toast" id="adminToast"></div>
+
+<!-- ══ EDIT MODAL ══ -->
+<div class="edit-modal-overlay" id="editModal">
+  <div class="edit-modal-box">
+    <button class="edit-modal-close" onclick="closeModal()">✕</button>
+    <div class="card-title" id="modalTitle" style="margin-bottom:18px">Редактировать</div>
+    <div id="modalBody"></div>
+    <div class="edit-modal-footer">
+      <button class="abtn abtn-primary" onclick="modalSave()">Сохранить ✅</button>
+      <button class="abtn abtn-ghost" onclick="closeModal()">Отмена</button>
+      <button class="abtn abtn-danger abtn-sm" id="modalDeleteBtn" onclick="modalDelete()" style="margin-left:auto;display:none">🗑️ Удалить</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+/* Extra UI helpers */
+function switchTab(btn, id) {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.preview-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function exportRegs() {
+  const regs = JSON.parse(localStorage.getItem('xbelka_regs') || '[]');
+  if (!regs.length) { toast('Нет данных для экспорта', 'error'); return; }
+  const csv = ['Имя,Контакт,Дата,Дистанция,Комментарий,Время регистрации',
+    ...regs.map(r => `"${r.name}","${r.phone}","${r.date||''}","${r.distance||''}","${(r.comment||'').replace(/"/g,'""')}","${r.ts}"`)
+  ].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+  a.download = 'xbelka_registrations.csv';
+  a.click();
+}
+
+async function testBot() {
+  // Проверяем прокси: отправляем пустой тестовый запрос
+  try {
+    const resp = await fetch('api/send-telegram.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: '_test_', text: '_test_' })
+    });
+    const json = await resp.json();
+    // Telegram вернёт ошибку "chat not found" — значит прокси работает и токен верный
+    if (json.ok || (json.description && !json.description.includes('config'))) {
+      toast('✅ Прокси работает, бот подключён!', 'success');
+    } else {
+      toast('❌ ' + (json.description || 'Ошибка прокси'), 'error');
+    }
+  } catch(e) {
+    toast('❌ Прокси недоступен: ' + e.message, 'error');
+  }
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    if (item.dataset.screen === 'registrations') renderFullRegs();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="XBelka — бесплатные еженедельные пробежки на 5 км в парке Серебрянка, Пушкино. Каждую субботу в 09:00. Собирай орешки и получай призы!">
+<meta property="og:title" content="XBelka — Беговое сообщество Пушкино">
+<meta property="og:description" content="Бесплатные старты на 5 км каждую субботу. Парк Серебрянка, Пушкино.">
+<title>XBelka — Беговое сообщество · Пушкино</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🐿️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header id="header">
+  <nav>
+    <a href="#home" class="nav-logo">
+      <div class="logo-sq">🐿️</div>
+      <span><span class="logo-x">X</span><span class="logo-b">Belka</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about"    data-i18n="nav_about">О нас</a>
+      <a href="#location" data-i18n="nav_location">Маршрут</a>
+      <a href="#training" data-i18n="nav_training">Обучение</a>
+      <a href="#bonus"    data-i18n="nav_bonus">Орешки</a>
+      <a href="#news"        data-i18n="nav_news">Новости</a>
+      <a href="#leaderboard" data-i18n="nav_lb">Лидеры 🏆</a>
+      <a href="#register"    data-i18n="nav_reg">Записаться</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-sw">
+        <span class="lang-lbl active" id="lblRU">RU</span>
+        <div class="ios-toggle" id="langToggle" onclick="toggleLang()" title="Switch language"><div class="ios-thumb"></div></div>
+        <span class="lang-lbl" id="lblEN">EN</span>
+      </div>
+      <a href="cabinet.html" class="btn btn-ghost btn-sm" style="display:flex;align-items:center;gap:6px">
+        🌰 <span id="walletNavNum">0</span>
+      </a>
+      <a href="admin.html" class="btn btn-dark btn-sm" data-i18n="nav_admin">Войти</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about"    data-i18n="nav_about">О нас</a>
+  <a href="#location" data-i18n="nav_location">Маршрут</a>
+  <a href="#training" data-i18n="nav_training">Обучение</a>
+  <a href="#bonus"    data-i18n="nav_bonus">Орешки</a>
+  <a href="#news"     data-i18n="nav_news">Новости</a>
+  <a href="#register" data-i18n="nav_reg">Записаться</a>
+  <hr>
+  <a href="cabinet.html" style="color:var(--Y);font-weight:900;">🌰 Мой кабинет</a>
+  <a href="admin.html"   style="color:var(--P);font-weight:900;" data-i18n="nav_admin">🔑 Войти</a>
+  <div class="mobile-lang">
+    <button class="active" data-lang="ru">🇷🇺 Русский</button>
+    <button              data-lang="en">🇬🇧 English</button>
+  </div>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <!-- background blobs -->
+  <div class="hero-blob" style="width:360px;height:360px;top:5%;right:3%;animation:float 9s ease-in-out infinite"></div>
+  <div class="hero-blob" style="width:200px;height:200px;top:68%;left:1%;animation:float 7s 2s ease-in-out infinite"></div>
+  <div class="hero-blob" style="width:140px;height:140px;bottom:14%;right:18%;animation:float 6s 1s ease-in-out infinite"></div>
+
+  <div class="hero-inner">
+    <!-- Left: text -->
+    <div class="hero-text">
+      <div class="hero-eyebrow" data-i18n="hero_eyebrow">🌲 Каждую субботу в 9:00 · Серебрянка, Пушкино</div>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Беги с</span> <span class="logo-x-hero">X</span><span class="orange">Belka</span><br>
+        <span data-i18n="hero_title_2">и получай</span> <span class="gold">орешки!</span> 🌰
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Бесплатные дружеские старты на 5 км каждую субботу в парке Серебрянка. Присоединяйся к нашему сообществу и собирай орешки за каждый шаг!
+      </p>
+      <div class="hero-btns">
+        <a href="#register" class="btn btn-primary" data-i18n="hero_btn1">Записаться на забег 🏃</a>
+        <a href="#location" class="btn btn-outline"  data-i18n="hero_btn2">Узнать о маршруте</a>
+      </div>
+      <!-- Countdown -->
+      <div class="hero-countdown" id="heroCountdown">
+        <span class="cd-label">⏰ До старта:</span>
+        <div class="cd-boxes">
+          <div class="cd-box"><span class="cd-n" id="cdDays">0</span><span class="cd-l">дн</span></div>
+          <div class="cd-box"><span class="cd-n" id="cdHrs">0</span><span class="cd-l">ч</span></div>
+          <div class="cd-box"><span class="cd-n" id="cdMin">0</span><span class="cd-l">мин</span></div>
+          <div class="cd-box"><span class="cd-n" id="cdSec">0</span><span class="cd-l">сек</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: mascot -->
+    <div class="hero-mascot-wrap">
+      <div class="mascot-ring">
+        <div class="mascot-svg-wrap">
+
+          <!-- ═══ MASCOTS — easy to change: just update src path ═══ -->
+          <!-- Default mascot — edit src to switch default image      -->
+          <img id="mascot-a" src="img/mascot-run.png"   alt="XBelka бегущая белка"/>
+          <img id="mascot-b" src="img/mascot-hello.png" alt="XBelka белка привет" class="mascot-hidden"/>
+          <img id="mascot-c" src="img/mascot-flag.png"  alt="XBelka белка с флагом" class="mascot-hidden"/>
+
+        </div><!-- mascot-svg-wrap -->
+<!-- mascot-svg-wrap -->
+
+        <!-- Mascot switcher -->
+        <div class="mascot-switcher">
+          <button class="mascot-opt active" data-mascot="mascot-a" title="Бегущая">🏃</button>
+          <button class="mascot-opt"        data-mascot="mascot-b" title="Приветствует">👋</button>
+          <button class="mascot-opt"        data-mascot="mascot-c" title="С флагом">🚩</button>
+        </div>
+      </div><!-- mascot-ring -->
+
+      <!-- Floating pills -->
+      <div class="pill pill-1">🏃‍♀️ <span>+34 финиша</span></div>
+      <div class="pill pill-2">🌰 <span>+20 орешков</span></div>
+      <div class="pill pill-3">📍 <span>Серебрянка</span></div>
+    </div><!-- hero-mascot-wrap -->
+  </div><!-- hero-inner -->
+
+  <!-- Scroll cue -->
+  <div class="scroll-cue">
+    <div class="scroll-mouse"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ══════════ STATS STRIP ══════════ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-n" data-target="835">835</span>
+        <div class="stat-l" data-i18n="strip_1">участников всего</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-n" data-target="142">142</span>
+        <div class="stat-l" data-i18n="strip_2">еженедельных стартов</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-n" data-target="4184">4184</span>
+        <div class="stat-l" data-i18n="strip_3">финишей</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-n" data-target="29:58">29:58</span>
+        <div class="stat-l" data-i18n="strip_4">среднее время (мин)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="about section-gap" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Visual -->
+      <div class="brand-visual reveal-l">
+        <div class="brand-card">
+          <span class="brand-emo">🐿️</span>
+          <div class="brand-name"><span class="x-brand">X</span>Belka</div>
+          <div class="brand-quote">«Весёлая белочка с кисточками,<br>которая любит догонялки!»</div>
+        </div>
+        <div class="mini-float mf-1">
+          <div class="mf-icon" style="background:var(--Pl)">🏆</div>
+          <div>
+            <div class="mf-label" data-i18n="mf1_label">Участников</div>
+            <div class="mf-val" data-i18n="mf1_val">~30 чел.</div>
+          </div>
+        </div>
+        <div class="mini-float mf-2">
+          <div class="mf-icon" style="background:var(--Gl)">📅</div>
+          <div>
+            <div class="mf-label" data-i18n="mf2_label">Каждую субботу</div>
+            <div class="mf-val" data-i18n="mf2_val">09:00 ⏰</div>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="reveal-r">
+        <div class="section-label label-o" data-i18n="about_label">О бренде</div>
+        <h2 class="section-title" data-i18n="about_title">Мы — <span class="x-brand">X</span>Belka 🐿️ Весёлое беговое сообщество</h2>
+        <p class="section-sub" data-i18n="about_desc1"><span class="x-brand">X</span>Belka — живое беговое сообщество Подмосковья. Каждую субботу мы собираемся в парке Серебрянка в Пушкино.</p>
+        <p class="section-sub" style="margin-top:8px" data-i18n="about_desc2">Наш бренд — весёлая белочка с ушками-кисточками. За участие и активность ты получаешь орешки — нашу внутреннюю валюту.</p>
+        <div class="adv-grid">
+          <div class="adv-card reveal">
+            <div class="adv-icon">🆓</div>
+            <div class="adv-title" data-i18n="adv1_t">Бесплатно навсегда</div>
+            <div class="adv-text"  data-i18n="adv1_d">Все старты бесплатные. Зарегистрируйся один раз и беги!</div>
+          </div>
+          <div class="adv-card reveal">
+            <div class="adv-icon">🤸</div>
+            <div class="adv-title" data-i18n="adv2_t">Любой темп</div>
+            <div class="adv-text"  data-i18n="adv2_d">Бежишь, идёшь или катишься — мы рады всем!</div>
+          </div>
+          <div class="adv-card reveal">
+            <div class="adv-icon">🌰</div>
+            <div class="adv-title" data-i18n="adv3_t">Система орешков</div>
+            <div class="adv-text"  data-i18n="adv3_d">Копи орешки за участие и обменивай на крутые призы!</div>
+          </div>
+          <div class="adv-card reveal">
+            <div class="adv-icon">🤝</div>
+            <div class="adv-title" data-i18n="adv4_t">Дружное сообщество</div>
+            <div class="adv-text"  data-i18n="adv4_d">30 участников, волонтёры, поддержка и командный дух.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOCATION ══════════ -->
+<section class="location section-gap" id="location">
+  <div class="container">
+    <div class="location-grid">
+      <!-- Info -->
+      <div class="reveal-l">
+        <div class="section-label label-g" data-i18n="loc_label">Маршрут</div>
+        <h2 class="section-title" data-i18n="loc_title">Парк Серебрянка, Пушкино</h2>
+        <p class="section-sub" data-i18n="loc_sub">5 км по асфальтовым дорожкам вдоль реки Серебрянки. Старт у скульптуры «Алые паруса».</p>
+        <div class="loc-stats-row">
+          <div class="loc-stat">
+            <div class="n" data-i18n="ls1_n">835</div>
+            <div class="l" data-i18n="ls1_l">участников всего</div>
+          </div>
+          <div class="loc-stat">
+            <div class="n" data-i18n="ls2_n">142</div>
+            <div class="l" data-i18n="ls2_l">проведено стартов</div>
+          </div>
+          <div class="loc-stat">
+            <div class="n" data-i18n="ls3_n">4184</div>
+            <div class="l" data-i18n="ls3_l">финишей</div>
+          </div>
+          <div class="loc-stat">
+            <div class="n" data-i18n="ls4_n">29:58</div>
+            <div class="l" data-i18n="ls4_l">среднее время</div>
+          </div>
+        </div>
+        <div>
+          <div class="route-detail"><div class="rd-icon">📍</div><div><div class="rd-label" data-i18n="rd1_l">Адрес старта</div><div class="rd-val" data-i18n="rd1_v">мкр. Дзержинского, 1, Пушкино</div></div></div>
+          <div class="route-detail"><div class="rd-icon">📅</div><div><div class="rd-label" data-i18n="rd2_l">Расписание</div><div class="rd-val" data-i18n="rd2_v">Каждая суббота, 09:00</div></div></div>
+          <div class="route-detail"><div class="rd-icon">📏</div><div><div class="rd-label" data-i18n="rd3_l">Дистанция</div><div class="rd-val" data-i18n="rd3_v">5 км · 2 круга по парку</div></div></div>
+          <div class="route-detail"><div class="rd-icon">🛣️</div><div><div class="rd-label" data-i18n="rd4_l">Покрытие</div><div class="rd-val" data-i18n="rd4_v">Асфальт, ровная трасса</div></div></div>
+          <div class="route-detail"><div class="rd-icon">🏁</div><div><div class="rd-label" data-i18n="rd5_l">Старт/финиш</div><div class="rd-val" data-i18n="rd5_v">У скульптуры «Алые паруса»</div></div></div>
+          <div class="route-detail"><div class="rd-icon">🚌</div><div><div class="rd-label" data-i18n="rd6_l">Как добраться</div><div class="rd-val" data-i18n="rd6_v">Авт. 16К, 37, 48 · 20 мин пешком от ст. Пушкино</div></div></div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#register" class="btn btn-primary btn-sm">Записаться 🏃</a>
+          <a href="https://t.me/pushkinoserebryanka_5verst" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Наш Telegram ✈️</a>
+        </div>
+      </div>
+      <!-- Map -->
+      <div class="map-wrap reveal-r">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?ll=37.858141%2C56.010169&z=16&l=map&pt=37.858141%2C56.010169%2Cpm2rdm"
+          title="Маршрут XBelka — Серебрянка, Пушкино"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRAINING ══════════ -->
+<section class="training section-gap" id="training">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label label-g" data-i18n="train_label">Обучение</div>
+      <h2 class="section-title" data-i18n="train_title">Беги умнее — учись с <span class="x-brand">X</span>Belka</h2>
+      <p class="section-sub" data-i18n="train_sub">Обучающий контент от опытных участников — от первого шага до уверенного финиша</p>
+    </div>
+    <div class="train-grid" id="trainGrid">
+      <!-- filled by JS -->
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="#" class="btn btn-dark" onclick="toast('📚 Полный каталог курсов скоро будет!','ti');return false">Все курсы 📚</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BONUS ══════════ -->
+<section class="bonus section-gap" id="bonus">
+  <div class="bonus-z container">
+    <div class="bonus-head reveal">
+      <div class="section-label label-y" data-i18n="bonus_label">Программа орешков</div>
+      <h2 class="section-title" data-i18n="bonus_title">Собирай 🌰 — получай призы!</h2>
+      <p class="section-sub" data-i18n="bonus_sub">Орешки — наша внутренняя валюта. Участвуй в стартах, выполняй задания и обменивай орешки на брендированные призы <span class="x-brand">X</span>Belka</p>
+    </div>
+    <div class="bonus-layout">
+
+      <!-- Wallet -->
+      <div class="wallet reveal">
+        <span class="wallet-icon">🌰</span>
+        <span class="wallet-num" id="walletNum">0</span>
+        <div class="wallet-lbl" data-i18n="wallet_lbl">твоих орешков</div>
+        <div class="wallet-bar"><div class="wallet-fill" id="walletFill"></div></div>
+        <div class="wallet-bar-l">45/100 <span data-i18n="wallet_next">до следующего уровня</span></div>
+        <hr class="wallet-sep">
+        <div class="rewards-t" data-i18n="rewards_title">Призы за орешки:</div>
+        <div class="rewards-grid" id="walletRewards"><!-- filled by JS --></div>
+        <div style="margin-top:20px">
+          <a href="cabinet.html" class="btn btn-gold" style="width:100%;justify-content:center">Мой кабинет 🌰</a>
+        </div>
+      </div>
+
+      <!-- Tasks -->
+      <div class="tasks-col">
+        <div class="task-card reveal">
+          <div class="task-ico" style="background:rgba(255,107,53,.2)">🏃</div>
+          <div class="task-info">
+            <div class="task-title" data-i18n="t1_title">Пробеги 5 км с нами</div>
+            <div class="task-desc"  data-i18n="t1_desc">Прими участие в субботнем старте и финишируй. Покажи QR-код волонтёру для зачёта.</div>
+            <div class="task-ft">
+              <div><div class="task-nuts">+20 🌰</div><div class="task-diff">★☆☆</div></div>
+              <button class="task-btn" data-task="Пробеги 5 км" onclick="earnNuts(20,'Пробеги 5 км',this)" data-i18n="btn_do">Выполнить</button>
+            </div>
+          </div>
+        </div>
+        <div class="task-card reveal">
+          <div class="task-ico" style="background:rgba(240,180,41,.2)">📸</div>
+          <div class="task-info">
+            <div class="task-title" data-i18n="t2_title">Опубликуй фото</div>
+            <div class="task-desc"  data-i18n="t2_desc">Поделись фото с финиша с хэштегом #XBelka и отметкой @pushkinoserebryanka_5verst.</div>
+            <div class="task-ft">
+              <div><div class="task-nuts">+15 🌰</div><div class="task-diff">★☆☆</div></div>
+              <button class="task-btn" data-task="Опубликуй фото" onclick="earnNuts(15,'Опубликуй фото',this)" data-i18n="btn_do">Выполнить</button>
+            </div>
+          </div>
+        </div>
+        <div class="task-card reveal">
+          <div class="task-ico" style="background:rgba(30,122,74,.2)">🙋</div>
+          <div class="task-info">
+            <div class="task-title" data-i18n="t3_title">Стань волонтёром</div>
+            <div class="task-desc"  data-i18n="t3_desc">Помоги на одном из стартов — разметка, хронометраж, встреча участников.</div>
+            <div class="task-ft">
+              <div><div class="task-nuts">+40 🌰</div><div class="task-diff">★★☆</div></div>
+              <button class="task-btn" data-task="Волонтёр" onclick="earnNuts(40,'Волонтёр',this)" data-i18n="btn_do">Выполнить</button>
+            </div>
+          </div>
+        </div>
+        <div class="task-card reveal">
+          <div class="task-ico" style="background:rgba(240,180,41,.15)">👥</div>
+          <div class="task-info">
+            <div class="task-title" data-i18n="t4_title">Приведи друга</div>
+            <div class="task-desc"  data-i18n="t4_desc">Пригласи нового участника. Орешки начисляются после его первого финиша.</div>
+            <div class="task-ft">
+              <div><div class="task-nuts">+50 🌰</div><div class="task-diff">★★☆</div></div>
+              <button class="task-btn" data-task="Приведи друга" onclick="earnNuts(50,'Приведи друга',this)" data-i18n="btn_do">Выполнить</button>
+            </div>
+          </div>
+        </div>
+        <div class="task-card reveal">
+          <div class="task-ico" style="background:rgba(30,122,74,.15)">📚</div>
+          <div class="task-info">
+            <div class="task-title" data-i18n="t5_title">Пройди обучающий урок</div>
+            <div class="task-desc"  data-i18n="t5_desc">Изучи любой материал из раздела «Обучение» и выполни короткий тест.</div>
+            <div class="task-ft">
+              <div><div class="task-nuts">+30 🌰</div><div class="task-diff">★★☆</div></div>
+              <button class="task-btn" data-task="Урок пройден" onclick="earnNuts(30,'Урок пройден',this)" data-i18n="btn_do">Выполнить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REGISTRATION ══════════ -->
+<section class="register section-gap" id="register">
+  <div class="container">
+    <div class="reg-card reveal">
+      <div class="reg-header">
+        <div class="section-label label-o" data-i18n="reg_label">Регистрация</div>
+        <h2 class="section-title" data-i18n="reg_title">Запишись на ближайший старт</h2>
+        <p class="section-sub" data-i18n="reg_sub">Бесплатная регистрация. После регистрации ты получишь QR-код для участия.</p>
+      </div>
+      <form id="regForm">
+        <div class="reg-grid">
+          <div class="form-group">
+            <label class="form-label" for="regName" data-i18n="lbl_name">Имя и фамилия</label>
+            <input class="form-input" id="regName" type="text" placeholder="Иван Иванов" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPhone" data-i18n="lbl_phone">Телефон или e-mail</label>
+            <input class="form-input" id="regPhone" type="text" placeholder="+7 999 000-00-00" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regDate" data-i18n="lbl_date">Дата старта</label>
+            <input class="form-input" id="regDate" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regDist" data-i18n="lbl_dist">Дистанция</label>
+            <select class="form-input form-select" id="regDist">
+              <option value="5km">5 км (стандарт)</option>
+              <option value="walk">Ходьба (5 км)</option>
+            </select>
+          </div>
+          <div class="form-group reg-full">
+            <label class="form-label" for="regComment" data-i18n="lbl_comment">Комментарий (необязательно)</label>
+            <textarea class="form-input" id="regComment" placeholder="Первый раз? Есть вопросы? Напиши!"></textarea>
+          </div>
+          <div class="form-group reg-full" style="display:flex;align-items:center;gap:12px">
+            <input type="checkbox" id="regAgree" style="width:20px;height:20px;accent-color:var(--P);flex-shrink:0">
+            <label for="regAgree" style="font-size:.9rem;cursor:pointer" data-i18n="lbl_agree">Я принимаю условия участия</label>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:8px">
+          <button type="submit" class="btn btn-primary btn-lg" data-i18n="btn_reg">Записаться бесплатно 🏃</button>
+        </div>
+      </form>
+      <div class="reg-success" id="regSuccess">
+        <span class="suc-emo">🎉</span>
+        <h3 style="font-family:var(--fh);font-size:1.5rem;margin-bottom:10px" data-i18n="reg_ok_t">Готово! Ты записан(а)</h3>
+        <p style="color:var(--g6);max-width:400px;margin:0 auto 16px" data-i18n="reg_ok_d">Мы пришлём подтверждение. Ждём тебя в субботу в 09:00 у скульптуры «Алые паруса».</p>
+        <div style="display:inline-block;background:var(--Yb);border:2px solid var(--Y);border-radius:var(--r-lg);padding:14px 24px;font-weight:800;color:var(--Yd)" data-i18n="reg_ok_nuts">+ 5 приветственных орешков 🌰</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NEWS ══════════ -->
+<section class="news section-gap" id="news">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label label-o" data-i18n="news_label">Новости</div>
+      <h2 class="section-title" data-i18n="news_title">Жизнь сообщества <span class="x-brand">X</span>Belka</h2>
+      <p class="section-sub" data-i18n="news_sub">Фотоотчёты со стартов, анонсы событий и новости нашего бегового сообщества</p>
+    </div>
+    <div class="news-grid">
+      <!-- Main news -->
+      <div class="news-main reveal" onclick="toast('📰 Читать полностью — скоро!','ti')">
+        <div class="news-main-img" style="background:linear-gradient(135deg,#1B4332,#52B788);">
+          🏃‍♀️🌲🏃
+        </div>
+        <div class="news-main-body">
+          <div class="news-date" data-i18n="n1_date">📅 5 апреля 2025 · Серебрянка, Пушкино</div>
+          <div class="news-title" data-i18n="n1_title">Весенний старт #142: рекорд участников!</div>
+          <div class="news-text" data-i18n="n1_text">В эту субботу на нашем 142-м старте собрались 34 участника — личный рекорд сезона! Погода порадовала солнцем, настроение было отличным. Самый быстрый финиш — 20:14. Присоединяйтесь каждую субботу!</div>
+        </div>
+      </div>
+      <!-- Aside news -->
+      <div class="news-aside">
+        <div class="news-small reveal" onclick="toast('📰 Читать полностью — скоро!','ti')">
+          <div class="news-small-img" style="background:linear-gradient(135deg,#1C5C14,#52B788)">🌰</div>
+          <div class="news-small-body">
+            <div class="news-small-date" data-i18n="n2_date">📅 29 марта 2025</div>
+            <div class="news-small-title" data-i18n="n2_title">Новые орешки в программе лояльности!</div>
+          </div>
+        </div>
+        <div class="news-small reveal" onclick="toast('📰 Читать полностью — скоро!','ti')">
+          <div class="news-small-img" style="background:linear-gradient(135deg,#1565C0,#42A5F5)">🌧️</div>
+          <div class="news-small-body">
+            <div class="news-small-date" data-i18n="n3_date">📅 22 марта 2025</div>
+            <div class="news-small-title" data-i18n="n3_title">Старт #140: бежим в дождь и ветер 💪</div>
+          </div>
+        </div>
+        <div class="news-small reveal" onclick="toast('📰 Читать полностью — скоро!','ti')">
+          <div class="news-small-img" style="background:linear-gradient(135deg,#6C3483,#9B59B6)">🏅</div>
+          <div class="news-small-body">
+            <div class="news-small-date" data-i18n="n4_date">📅 15 марта 2025</div>
+            <div class="news-small-title" data-i18n="n4_title">Зимний финал сезона — итоги и победители</div>
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <a href="https://t.me/pushkinoserebryanka_5verst" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;justify-content:center">Все новости в Telegram ✈️</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LEADERBOARD ══════════ -->
+<section class="leaderboard section-gap" id="leaderboard">
+  <div class="container">
+    <div class="lb-grid">
+      <div class="reveal-l">
+        <div class="section-label label-gold" data-i18n="lb_label">Таблица лидеров</div>
+        <h2 class="section-title" data-i18n="lb_title">Топ участников 🏆</h2>
+        <p class="section-sub" data-i18n="lb_sub">Участники с наибольшим количеством орешков за всё время. Врывайся в топ каждую субботу!</p>
+        <div class="lb-list mt24" id="lbList"><!-- filled by JS --></div>
+      </div>
+      <div class="lb-crown reveal-r" id="lbCrown"><!-- filled by JS --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ JOIN CTA ══════════ -->
+<section class="join-cta section-gap">
+  <div class="container cta-inner reveal">
+    <h2 class="section-title" data-i18n="cta_title">Готов бежать с <span class="x-brand">X</span>Belka? 🐿️</h2>
+    <p class="section-sub" data-i18n="cta_sub">Бесплатно, дружелюбно и с орешками каждую субботу в Пушкино</p>
+    <div class="cta-btns">
+      <a href="#register" class="btn btn-gold" data-i18n="cta_btn1">Записаться на старт 🏃</a>
+      <a href="https://t.me/pushkinoserebryanka_5verst" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="cta_btn2">Наш Telegram ✈️</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="nav-logo" style="margin-bottom:4px">
+          <div class="logo-sq">🐿️</div>
+          <span><span class="logo-x">X</span><span class="logo-b">Belka</span></span>
+        </div>
+        <p data-i18n="foot_desc">Бесплатные еженедельные старты на 5 км в парке Серебрянка, Пушкино. Каждую субботу в 09:00.</p>
+        <div class="foot-socials">
+          <a class="soc" href="https://t.me/pushkinoserebryanka_5verst" target="_blank" rel="noopener" title="Telegram">✈️</a>
+          <a class="soc" href="https://vk.com/5verstserebryanka" target="_blank" rel="noopener" title="ВКонтакте">В</a>
+          <a class="soc" href="mailto:serebryanka@5verst.ru" title="Email">✉️</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_routes">Маршрут</h4>
+        <ul>
+          <li><a href="#location">Серебрянка, Пушкино</a></li>
+          <li><a href="#location">Карта маршрута</a></li>
+          <li><a href="#location">Как добраться</a></li>
+          <li><a href="#register">Записаться</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_training">Обучение</h4>
+        <ul>
+          <li><a href="#training">Для новичков</a></li>
+          <li><a href="#training">Техника бега</a></li>
+          <li><a href="#training">Питание</a></li>
+          <li><a href="#training">Трейлраннинг</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_community">Сообщество</h4>
+        <ul>
+          <li><a href="#bonus">Орешки</a></li>
+          <li><a href="cabinet.html">Мой кабинет</a></li>
+          <li><a href="#news">Новости</a></li>
+          <li><a href="admin.html">Войти (admin)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="foot_copyright">© 2025 <span class="x-brand">X</span>Belka · Пушкино, Московская область</span>
+      <span data-i18n="foot_love">Сделано с ❤️ и орешками 🌰</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Share popup -->
+<div class="share-popup" id="sharePopup">
+  <button class="sp-close" onclick="closeShare()">✕</button>
+  <div class="share-popup-title" id="shareTitle">🌰 Поделись результатом!</div>
+  <div class="share-popup-btns">
+    <button class="sp-btn sp-tg"   onclick="shareTo('tg')">✈️ Telegram</button>
+    <button class="sp-btn sp-wa"   onclick="shareTo('wa')">💬 WhatsApp</button>
+    <button class="sp-btn sp-copy" onclick="shareTo('copy')">📋 Скопировать</button>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<!-- Hide mascot-hidden class -->
+<style>.mascot-hidden{display:none}</style>
+</body>
+</html>

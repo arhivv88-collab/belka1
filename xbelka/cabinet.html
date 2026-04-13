@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>XBelka — Личный кабинет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── Cabinet-specific styles ── */
+    .cab-page { min-height: 100vh; background: var(--BG); padding-top: 76px; }
+
+    /* Header */
+    .cab-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: #fff; border-bottom: 2px solid var(--P);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 68px; box-shadow: 0 2px 16px rgba(0,0,0,.08);
+    }
+    .cab-logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .cab-logo span { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--P); }
+    .cab-logo small { font-size: .75rem; color: var(--G); font-weight: 700; }
+    .cab-nav { display: flex; align-items: center; gap: 1.2rem; }
+    .cab-nav a { color: var(--D); font-weight: 600; text-decoration: none; font-size: .95rem; transition: color .2s; }
+    .cab-nav a:hover { color: var(--P); }
+    .lang-btns { display: flex; gap: .4rem; }
+    .lang-btn { background: none; border: 1.5px solid #ddd; border-radius: 6px; padding: 3px 10px;
+      font-size: .8rem; font-weight: 700; cursor: pointer; color: #777; transition: all .2s; }
+    .lang-btn.active, .lang-btn:hover { border-color: var(--P); color: var(--P); background: rgba(255,107,53,.07); }
+
+    /* Layout */
+    .cab-body { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .cab-title { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900;
+      color: var(--D); margin-bottom: 2rem; display: flex; align-items: center; gap: .6rem; }
+    .cab-title::before { content: '🐿️'; font-size: 1.8rem; }
+
+    .cab-grid { display: grid; grid-template-columns: 340px 1fr; gap: 1.5rem; align-items: start; }
+    @media(max-width:900px) { .cab-grid { grid-template-columns: 1fr; } }
+
+    /* Card base */
+    .cab-card {
+      background: #fff; border-radius: 20px; padding: 1.8rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07); border: 1.5px solid rgba(0,0,0,.05);
+    }
+    .cab-card-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.05rem;
+      color: var(--D); margin-bottom: 1.2rem; display: flex; align-items: center; gap: .5rem;
+    }
+
+    /* Balance card */
+    .balance-card { text-align: center; background: linear-gradient(135deg, var(--G) 0%, #155E3A 100%); color: #fff; }
+    .balance-card .cab-card-title { color: rgba(255,255,255,.85); justify-content: center; }
+    .balance-big { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; font-weight: 900;
+      color: var(--Y); line-height: 1; margin: .5rem 0; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
+    .balance-label { color: rgba(255,255,255,.7); font-size: .9rem; margin-bottom: 1.2rem; }
+    .balance-level { display: inline-block; background: rgba(255,255,255,.15); border-radius: 30px;
+      padding: .4rem 1.2rem; font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 1.4rem; }
+    .balance-bar-wrap { background: rgba(255,255,255,.2); border-radius: 10px; height: 10px; overflow: hidden; margin-bottom: .5rem; }
+    .balance-bar { height: 100%; background: var(--Y); border-radius: 10px; width: 0;
+      transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+    .balance-bar-sub { font-size: .78rem; color: rgba(255,255,255,.6); }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-item { background: rgba(255,107,53,.06); border-radius: 14px; padding: 1rem; text-align: center; }
+    .stat-item.full { grid-column: 1/-1; }
+    .stat-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: var(--P); }
+    .stat-lbl { font-size: .8rem; color: #888; font-weight: 600; margin-top: .2rem; }
+    .stat-badge { display: inline-block; border-radius: 20px; padding: .3rem 1rem;
+      font-size: .85rem; font-weight: 700; margin-top: .5rem; }
+    .stat-badge.yes { background: rgba(30,122,74,.1); color: var(--G); }
+    .stat-badge.no  { background: rgba(0,0,0,.06);  color: #999; }
+
+    /* History */
+    .hist-list { display: flex; flex-direction: column; gap: .7rem; max-height: 400px; overflow-y: auto;
+      padding-right: .5rem; scrollbar-width: thin; scrollbar-color: var(--P) transparent; }
+    .hist-item { display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem;
+      background: rgba(0,0,0,.02); border-radius: 12px; border: 1px solid rgba(0,0,0,.05); }
+    .hist-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .hist-body { flex: 1; min-width: 0; }
+    .hist-action { font-weight: 700; color: var(--D); font-size: .95rem; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; }
+    .hist-date { font-size: .78rem; color: #aaa; margin-top: .15rem; }
+    .hist-nuts { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem;
+      white-space: nowrap; flex-shrink: 0; }
+    .hist-nuts.plus { color: var(--G); }
+    .hist-nuts.minus { color: #e55; }
+    .hist-empty { color: #aaa; font-size: .95rem; padding: 1.5rem 0; text-align: center; line-height: 1.6; }
+
+    /* Rewards */
+    .rewards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+    .reward-card { border-radius: 16px; padding: 1.2rem .8rem; text-align: center;
+      border: 2px solid #eee; background: #fff; transition: all .25s; position: relative; }
+    .reward-card.affordable { border-color: var(--G); background: rgba(30,122,74,.04); }
+    .reward-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+    .reward-icon { font-size: 2.2rem; margin-bottom: .6rem; }
+    .reward-name { font-weight: 700; font-size: .85rem; color: var(--D); margin-bottom: .5rem; line-height: 1.3; }
+    .reward-cost { display: flex; align-items: baseline; gap: .3rem; justify-content: center; margin-bottom: .5rem; }
+    .reward-nut-count { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--Y); }
+    .reward-nut-label { font-size: .75rem; color: #aaa; font-weight: 600; }
+    .reward-status { font-size: .75rem; font-weight: 700; padding: .25rem .7rem;
+      border-radius: 20px; display: inline-block; }
+    .reward-status.available { background: rgba(30,122,74,.12); color: var(--G); }
+    .reward-status.locked    { background: rgba(0,0,0,.06); color: #bbb; }
+
+    /* Achievements */
+    .achiev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    .achiev-card { border-radius: 16px; padding: 1.2rem .8rem; text-align: center;
+      border: 2px solid #eee; background: #fafafa; transition: all .25s; position: relative; }
+    .achiev-card.earned { border-color: var(--Y); background: rgba(240,180,41,.06); }
+    .achiev-card.locked { opacity: .55; filter: grayscale(.5); }
+    .achiev-icon { font-size: 2rem; margin-bottom: .5rem; }
+    .achiev-name { font-weight: 800; font-size: .9rem; color: var(--D); margin-bottom: .3rem; }
+    .achiev-desc { font-size: .78rem; color: #aaa; line-height: 1.4; }
+    .achiev-badge { display: inline-block; margin-top: .5rem; background: var(--Y);
+      color: #fff; border-radius: 20px; padding: .2rem .8rem; font-size: .75rem; font-weight: 700; }
+
+    /* Action row */
+    .cab-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+    .cab-btn { padding: .7rem 1.4rem; border-radius: 30px; font-weight: 700; font-size: .9rem;
+      cursor: pointer; border: none; transition: all .2s; }
+    .cab-btn-share { background: var(--G); color: #fff; }
+    .cab-btn-share:hover { background: #155E3A; transform: translateY(-2px); }
+    .cab-btn-reset { background: none; border: 2px solid #ddd; color: #aaa; }
+    .cab-btn-reset:hover { border-color: #e55; color: #e55; }
+    .cab-btn-back  { background: var(--P); color: #fff; }
+    .cab-btn-back:hover { background: #e05a28; transform: translateY(-2px); }
+
+    /* Section gap */
+    .cab-section { margin-top: 1.5rem; }
+    .cab-section .cab-card-sub { font-size: .85rem; color: #aaa; margin-bottom: 1.2rem; font-weight: 600; }
+
+    /* Responsive tweaks */
+    @media(max-width:600px) {
+      .cab-header { padding: 0 1rem; }
+      .cab-nav a:not(.back-link) { display: none; }
+      .balance-big { font-size: 2.8rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .rewards-grid { grid-template-columns: repeat(2, 1fr); }
+      .achiev-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body class="cab-page">
+
+<!-- Header -->
+<header class="cab-header">
+  <a href="index.html" class="cab-logo">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="17" fill="#FF6B35"/>
+      <ellipse cx="18" cy="22" rx="9" ry="8" fill="#fff"/>
+      <ellipse cx="14" cy="14" rx="3" ry="4" fill="#FF6B35"/>
+      <ellipse cx="22" cy="14" rx="3" ry="4" fill="#FF6B35"/>
+      <circle cx="15.5" cy="15" r="1.5" fill="#1E7A4A"/>
+      <circle cx="20.5" cy="15" r="1.5" fill="#1E7A4A"/>
+      <ellipse cx="18" cy="19" rx="2" ry="1" fill="#F0B429"/>
+    </svg>
+    <div><span><span style="color:#FF6B35;font-style:italic">X</span>Belka</span><br/><small>кабинет</small></div>
+  </a>
+  <nav class="cab-nav">
+    <a href="index.html" class="back-link" data-cab-i18n="nav_home">На главную</a>
+    <div class="lang-btns">
+      <button class="lang-btn" data-lang="ru" onclick="switchCabLang('ru')">RU</button>
+      <button class="lang-btn" data-lang="en" onclick="switchCabLang('en')">EN</button>
+    </div>
+  </nav>
+</header>
+
+<!-- Body -->
+<main class="cab-body">
+  <h1 class="cab-title" data-cab-i18n="title">Личный кабинет</h1>
+
+  <div class="cab-grid">
+
+    <!-- Left column: balance + actions -->
+    <div>
+      <!-- Balance card -->
+      <div class="cab-card balance-card">
+        <div class="cab-card-title">🌰 <span data-cab-i18n="balance_title">Мои орешки</span></div>
+        <div class="balance-big" id="cabinetNuts">0</div>
+        <div class="balance-label">орешков</div>
+        <div class="balance-level" id="cabinetLevel">🌱 Росток</div>
+        <div class="balance-bar-wrap">
+          <div class="balance-bar" id="cabinetFill"></div>
+        </div>
+        <div class="balance-bar-sub" data-cab-i18n="balance_sub">Прогресс до следующего уровня</div>
+        <div class="level-steps" id="levelSteps">
+          <span class="lvl-step" data-lvl="0">🌱 Росток</span>
+          <span class="lvl-step" data-lvl="20">🏃 Бегун</span>
+          <span class="lvl-step" data-lvl="50">🐿️ Белка</span>
+          <span class="lvl-step" data-lvl="100">⚡ Белка-про</span>
+          <span class="lvl-step" data-lvl="200">🏆 Легенда</span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="cab-card cab-section">
+        <div class="cab-card-title">📊 <span data-cab-i18n="stats_title">Моя статистика</span></div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num" id="statNuts">0</div>
+            <div class="stat-lbl" data-cab-i18n="s_earned">Всего заработано</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statTasks">0</div>
+            <div class="stat-lbl" data-cab-i18n="s_tasks">Заданий выполнено</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statRuns">0</div>
+            <div class="stat-lbl" data-cab-i18n="s_runs">Забегов записано</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-lbl" data-cab-i18n="s_reg">Статус</div>
+            <span class="stat-badge no" id="statRegistered">— Не зарегистрирован</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="cab-section">
+        <div class="cab-actions">
+          <button class="cab-btn cab-btn-back" onclick="location.href='index.html'" data-cab-i18n="back_btn">← На главную</button>
+          <button class="cab-btn cab-btn-share" onclick="shareProgress()" data-cab-i18n="share_btn">📤 Поделиться</button>
+          <button class="cab-btn cab-btn-reset" onclick="confirmReset()" data-cab-i18n="reset_btn">🔄 Сброс</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: history + rewards + achievements -->
+    <div>
+
+      <!-- History -->
+      <div class="cab-card">
+        <div class="cab-card-title">📜 <span data-cab-i18n="history_title">История активности</span></div>
+        <div class="hist-list" id="historyList">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- Rewards -->
+      <div class="cab-card cab-section">
+        <div class="cab-card-title">🎁 <span data-cab-i18n="rewards_title">Магазин наград</span></div>
+        <div class="cab-card-sub" data-cab-i18n="rewards_sub">Обменивай орешки на призы клуба</div>
+        <div class="rewards-grid" id="rewardsList">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="cab-card cab-section">
+        <div class="cab-card-title">🏅 <span data-cab-i18n="achiev_title">Достижения</span></div>
+        <div class="cab-card-sub" data-cab-i18n="achiev_sub">Собирай бейджи за активность</div>
+        <div class="achiev-grid" id="achievementsList">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer style="background:var(--D);color:rgba(255,255,255,.5);text-align:center;padding:1.5rem;font-size:.85rem;">
+  <span data-cab-i18n="footer_copy">© 2025 <span style="color:#FF6B35;font-style:italic">X</span>Belka. Каждая суббота — новый старт.</span>
+  &nbsp;·&nbsp;
+  <a href="https://t.me/pushkinoserebryanka_5verst" style="color:var(--P);text-decoration:none;" target="_blank">Telegram</a>
+</footer>
+
+<div id="toast"></div>
+<script src="js/cabinet.js"></script>
+</body>
+</html>
